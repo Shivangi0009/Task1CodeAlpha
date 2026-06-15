@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Flashcard Quiz App</p>
+      <h1>Study faster with editable flashcards.</h1>
+      <p class="hero-copy">
+        Review one card at a time, reveal answers when you need them, and manage your deck with Local Storage so your progress stays after refresh.
+      </p>
+    </section>
+
+    <section class="workspace" aria-label="Flashcard study area">
+      <div class="deck-header">
+        <div>
+          <p class="section-label">Current card</p>
+          <h2 id="cardCounter">Card 0 of 0</h2>
+        </div>
+        <button id="showAnswerBtn" class="primary-button" type="button">Show Answer</button>
+      </div>
+
+      <article class="flashcard-scene" aria-live="polite">
+        <div class="stack-layer stack-layer-1" aria-hidden="true"></div>
+        <div class="stack-layer stack-layer-2" aria-hidden="true"></div>
+        <div class="stack-layer stack-layer-3" aria-hidden="true"></div>
+        <div class="stack-layer stack-layer-4" aria-hidden="true"></div>
+
+        <div class="flashcard" id="flashcardDeck">
+          <div class="flashcard-inner">
+            <div class="card-face card-front">
+              <span class="card-kicker">Question</span>
+              <p id="questionText">Add your first flashcard to get started.</p>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-kicker">Answer</span>
+              <p id="answerText"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="secondary-button" type="button">Previous</button>
+        <button id="nextBtn" class="secondary-button" type="button">Next</button>
+      </div>
+
+      <div class="action-row">
+        <button id="editBtn" class="secondary-button" type="button">Edit Current</button>
+        <button id="deleteBtn" class="danger-button" type="button">Delete Current</button>
+      </div>
+
+      <form id="flashcardForm" class="card-form" autocomplete="off">
+        <div class="form-header">
+          <div>
+            <p class="section-label">Manage deck</p>
+            <h3 id="formTitle">Add a flashcard</h3>
+          </div>
+          <button id="cancelEditBtn" class="text-button hidden" type="button">Cancel edit</button>
+        </div>
+
+        <label for="questionInput">Question</label>
+        <textarea id="questionInput" rows="3" placeholder="Enter the question"></textarea>
+
+        <label for="answerInput">Answer</label>
+        <textarea id="answerInput" rows="3" placeholder="Enter the answer"></textarea>
+
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+        <button id="saveBtn" class="primary-button" type="submit">Add Flashcard</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
